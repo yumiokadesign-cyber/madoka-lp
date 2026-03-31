@@ -1,0 +1,1447 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>REAL JOURNEY | マイルで叶える、自由な旅。</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@200;300;400;500;600;700&family=Noto+Sans+JP:wght@200;300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-weight: 400;
+      color: #222;
+      line-height: 2;
+      background: #fff;
+      overflow-x: hidden;
+    }
+
+    img { max-width: 100%; height: auto; display: block; }
+    a { text-decoration: none; color: inherit; }
+
+    .serif { font-family: 'Noto Serif JP', serif; }
+
+    /* ========== HERO ========== */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      min-height: 600px;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: -20%;
+      background: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1920&q=80') center center / cover no-repeat;
+      filter: brightness(0.5);
+      will-change: transform;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: #fff;
+      padding: 0 24px;
+    }
+
+    .hero-logo {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 17px;
+      font-weight: 400;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      margin-bottom: 40px;
+      opacity: 0.9;
+    }
+
+    .hero-title {
+      font-weight: 400;
+      font-size: clamp(30px, 5vw, 56px);
+      line-height: 1.7;
+      letter-spacing: 0.1em;
+    }
+
+    .hero-sub {
+      font-size: clamp(14px, 1.6vw, 17px);
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      opacity: 0.85;
+      margin-top: 32px;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      color: #fff;
+      font-size: 10px;
+      letter-spacing: 0.25em;
+      opacity: 0.6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hero-scroll::after {
+      content: '';
+      width: 1px;
+      height: 48px;
+      background: #fff;
+      animation: scrollLine 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollLine {
+      0% { transform: scaleY(0); transform-origin: top; opacity: 0; }
+      40% { transform: scaleY(1); transform-origin: top; opacity: 1; }
+      100% { transform: scaleY(0); transform-origin: bottom; opacity: 0; }
+    }
+
+    /* ========== STATEMENT (空色背景) ========== */
+    .statement {
+      background: #7cb8c9;
+      color: #fff;
+      padding: 80px 24px;
+      text-align: center;
+    }
+
+    .statement-en {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(30px, 4vw, 50px);
+      font-weight: 400;
+      font-style: italic;
+      line-height: 1.6;
+      margin-bottom: 32px;
+      letter-spacing: 0.04em;
+    }
+
+    .statement-ja {
+      font-size: clamp(15px, 1.6vw, 18px);
+      font-weight: 400;
+      line-height: 2.4;
+      opacity: 1;
+      letter-spacing: 0.08em;
+    }
+
+    /* ========== PHOTO SECTIONS ========== */
+    .photo-full {
+      width: 100%;
+      height: 70vh;
+      min-height: 400px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .photo-full img {
+      width: 100%;
+      height: 130%;
+      object-fit: cover;
+      position: absolute;
+      top: 0;
+      left: 0;
+      will-change: transform;
+    }
+
+    .photo-full .caption {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0,0,0,0.25);
+      color: #fff;
+      text-align: center;
+      z-index: 2;
+    }
+
+    .caption-en {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(28px, 4vw, 48px);
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      margin-bottom: 12px;
+    }
+
+    .caption-ja {
+      font-size: clamp(14px, 1.6vw, 17px);
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      opacity: 0.95;
+    }
+
+    /* ========== TEXT BREAK (呼吸セクション) ========== */
+    .breath {
+      padding: 72px 24px;
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .breath-heading {
+      font-size: clamp(24px, 3.2vw, 36px);
+      font-weight: 500;
+      line-height: 1.8;
+      letter-spacing: 0.08em;
+      margin-bottom: 36px;
+    }
+
+    .breath-body {
+      font-size: clamp(15px, 1.6vw, 17px);
+      font-weight: 400;
+      line-height: 2.4;
+      color: #444;
+      letter-spacing: 0.04em;
+    }
+
+    /* ========== GALLERY ========== */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+    }
+
+    .gallery-item {
+      position: relative;
+      aspect-ratio: 3 / 2;
+      overflow: hidden;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.04);
+    }
+
+    .gallery-item .g-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.45) 0%, transparent 50%);
+      display: flex;
+      align-items: flex-end;
+      padding: 24px 28px;
+      color: #fff;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+
+    .gallery-item:hover .g-overlay { opacity: 1; }
+
+    .g-overlay span {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 16px;
+      letter-spacing: 0.12em;
+    }
+
+    /* ========== BIG NUMBER ========== */
+    .big-number-section {
+      padding: 64px 24px;
+      text-align: center;
+      background: #f6fafb;
+    }
+
+    .big-num-label {
+      font-size: 15px;
+      color: #666;
+      letter-spacing: 0.12em;
+      margin-bottom: 8px;
+    }
+
+    .big-num {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(64px, 12vw, 120px);
+      font-weight: 300;
+      color: #5a9aad;
+      line-height: 1.1;
+    }
+
+    .big-num small {
+      font-size: 0.35em;
+      font-weight: 400;
+      vertical-align: baseline;
+    }
+
+    .big-num-sub {
+      font-size: 15px;
+      color: #666;
+      margin-top: 12px;
+      letter-spacing: 0.1em;
+    }
+
+    .num-compare {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 48px;
+      margin-top: 64px;
+      flex-wrap: wrap;
+    }
+
+    .num-compare-item { text-align: center; }
+
+    .num-compare-item .val {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(36px, 6vw, 56px);
+      font-weight: 300;
+      line-height: 1.2;
+    }
+
+    .num-compare-item .lbl {
+      font-size: 14px;
+      color: #666;
+      margin-top: 4px;
+      letter-spacing: 0.08em;
+    }
+
+    .num-arrow {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 32px;
+      color: #ccc;
+    }
+
+    /* ========== DARK SECTION ========== */
+    .dark-section {
+      background: #1b3344;
+      color: #fff;
+      padding: 72px 24px;
+      text-align: center;
+    }
+
+    .dark-section .section-label { color: rgba(255,255,255,0.6); }
+    .dark-section .section-title { color: #fff; }
+
+    /* ========== NUMBERED FEATURES ========== */
+    .features-numbered {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: rgba(255,255,255,0.08);
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .feat-item {
+      padding: 48px 32px;
+      background: #1b3344;
+    }
+
+    .feat-no {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 13px;
+      letter-spacing: 0.2em;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 4px;
+    }
+
+    .feat-num {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 44px;
+      font-weight: 400;
+      color: #fff;
+      margin-bottom: 20px;
+    }
+
+    .feat-sub {
+      font-size: 13px;
+      color: rgba(255,255,255,0.65);
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+
+    .feat-title {
+      font-size: 18px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+    }
+
+    .feat-desc {
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 2;
+      color: rgba(255,255,255,0.75);
+      margin-top: 16px;
+    }
+
+    .feat-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      background: rgba(124,184,201,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .feat-icon svg {
+      width: 32px;
+      height: 32px;
+      stroke: #7cb8c9;
+      fill: none;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* ========== SECTION LABELS ========== */
+    .section-label {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 14px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #888;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: clamp(26px, 3.5vw, 38px);
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      margin-bottom: 40px;
+      line-height: 1.6;
+    }
+
+    /* ========== STORY (2カラム) ========== */
+    .story-section {
+      padding: 0;
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 80vh;
+    }
+
+    .story-image {
+      overflow: hidden;
+    }
+
+    .story-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .story-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 80px 64px;
+      background: #f6fafb;
+    }
+
+    .story-label {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 14px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #5a9aad;
+      margin-bottom: 24px;
+    }
+
+    .story-heading {
+      font-size: clamp(24px, 3vw, 34px);
+      font-weight: 500;
+      line-height: 1.8;
+      margin-bottom: 28px;
+      letter-spacing: 0.06em;
+    }
+
+    .story-body {
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 2.4;
+      color: #444;
+    }
+
+    .story-body p + p { margin-top: 20px; }
+
+    /* ========== TARGET LIST ========== */
+    .target-section {
+      padding: 72px 24px;
+      background: #fff;
+    }
+
+    .target-list {
+      list-style: none;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .target-list li {
+      font-size: 17px;
+      font-weight: 400;
+      padding: 20px 0;
+      border-bottom: 1px solid #eee;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      letter-spacing: 0.04em;
+    }
+
+    .t-dot {
+      width: 8px;
+      height: 8px;
+      background: #5a9aad;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* ========== EXAMPLES ========== */
+    .examples-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: rgba(255,255,255,0.08);
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .ex-card {
+      background: #1b3344;
+      padding: 48px 24px;
+      text-align: center;
+    }
+
+    .ex-route {
+      font-size: 17px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      margin-bottom: 24px;
+      color: #fff;
+    }
+
+    .ex-before {
+      font-size: 14px;
+      color: rgba(255,255,255,0.6);
+      text-decoration: line-through;
+      margin-bottom: 8px;
+    }
+
+    .ex-after {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 42px;
+      font-weight: 400;
+      color: #e8a87c;
+    }
+
+    .ex-after small {
+      font-size: 16px;
+    }
+
+    .ex-note {
+      font-size: 13px;
+      color: rgba(255,255,255,0.55);
+      margin-top: 12px;
+    }
+
+    /* ========== PRICE SECTION ========== */
+    .price-section {
+      background: #f6fafb;
+      padding: 72px 24px;
+      text-align: center;
+    }
+
+    .price-anchor {
+      font-size: 17px;
+      color: #555;
+      margin-bottom: 8px;
+      letter-spacing: 0.06em;
+    }
+
+    .price-anchor s {
+      text-decoration: line-through;
+    }
+
+    .price-highlight {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 400;
+      color: #e8a87c;
+      margin: 20px 0 48px;
+      letter-spacing: 0.04em;
+    }
+
+    .price-reasons {
+      max-width: 600px;
+      margin: 0 auto;
+      text-align: left;
+    }
+
+    .price-reason {
+      padding: 28px 0;
+      border-bottom: 1px solid #e0e8eb;
+    }
+
+    .price-reason-no {
+      display: inline-block;
+      background: #5a9aad;
+      color: #fff;
+      font-family: 'Noto Serif JP', serif;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      padding: 4px 14px;
+      border-radius: 4px;
+      margin-bottom: 12px;
+    }
+
+    .price-reason-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      letter-spacing: 0.04em;
+      line-height: 1.5;
+    }
+
+    .price-reason-desc {
+      font-size: 15px;
+      font-weight: 400;
+      color: #555;
+      line-height: 2;
+    }
+
+    /* ========== COURSE TABLE ========== */
+    .course-section {
+      padding: 72px 24px;
+      background: #fff;
+    }
+
+    .course-table {
+      max-width: 600px;
+      margin: 0 auto;
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .course-table tr {
+      border-bottom: 1px solid #eee;
+    }
+
+    .course-table th {
+      font-size: 15px;
+      font-weight: 500;
+      text-align: left;
+      padding: 20px 16px;
+      width: 120px;
+      color: #5a9aad;
+      vertical-align: top;
+      letter-spacing: 0.08em;
+    }
+
+    .course-table td {
+      font-size: 16px;
+      font-weight: 400;
+      padding: 20px 16px;
+      line-height: 1.8;
+    }
+
+    /* ========== STEPS ========== */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+      align-items: start;
+    }
+
+    .step-item { text-align: center; }
+
+    .step-num {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 42px;
+      font-weight: 400;
+      color: #5a9aad;
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+
+    .step-img-wrap {
+      width: 100%;
+      margin: 0 auto 20px;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.12);
+      aspect-ratio: 3 / 4;
+      position: relative;
+      background: #fff;
+      border: 3px solid #e8e8e8;
+    }
+
+    .step-mockup {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      font-size: 11px;
+      line-height: 1.5;
+      color: #333;
+    }
+
+    /* Step 1 mockup - LP screen */
+    .mockup-lp {
+      background: linear-gradient(135deg, #7cb8c9 0%, #5a9aad 100%);
+      color: #fff;
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+      height: 100%;
+    }
+
+    .mockup-lp-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      opacity: 0.9;
+    }
+
+    .mockup-lp-heading {
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.6;
+    }
+
+    .mockup-lp-btn {
+      background: #e8a87c;
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 500;
+      margin-top: 8px;
+      position: relative;
+    }
+
+    .mockup-lp-btn::after {
+      content: '👆';
+      position: absolute;
+      bottom: -22px;
+      right: -8px;
+      font-size: 18px;
+    }
+
+    /* Step 2 mockup - Schedule screen */
+    .mockup-schedule {
+      background: #fff;
+      padding: 16px 12px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mockup-schedule-header {
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #eee;
+      color: #333;
+    }
+
+    .mockup-schedule-sub {
+      font-size: 9px;
+      color: #888;
+      text-align: center;
+    }
+
+    .mockup-slot {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 10px;
+      color: #444;
+    }
+
+    .mockup-slot-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4CAF50;
+      flex-shrink: 0;
+    }
+
+    .mockup-slot.selected {
+      border-color: #5a9aad;
+      background: #f0f8fa;
+    }
+
+    /* Step 3 mockup - Form screen */
+    .mockup-form {
+      background: #fff;
+      padding: 16px 12px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .mockup-form-header {
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #eee;
+      color: #333;
+    }
+
+    .mockup-form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .mockup-form-label {
+      font-size: 9px;
+      font-weight: 700;
+      color: #555;
+    }
+
+    .mockup-form-label span {
+      color: #e74c3c;
+      font-size: 8px;
+    }
+
+    .mockup-form-input {
+      height: 28px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      background: #fafafa;
+    }
+
+    .step-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      letter-spacing: 0.06em;
+    }
+
+    .step-desc {
+      font-size: 14px;
+      font-weight: 400;
+      color: #555;
+      line-height: 1.8;
+    }
+
+    /* ========== CTA ========== */
+    .cta-section {
+      background: linear-gradient(135deg, #1b3344 0%, #2a5a6e 100%);
+      color: #fff;
+      text-align: center;
+      padding: 80px 24px;
+    }
+
+    .cta-heading {
+      font-size: clamp(26px, 3.5vw, 38px);
+      font-weight: 500;
+      line-height: 1.8;
+      margin-bottom: 20px;
+      letter-spacing: 0.08em;
+    }
+
+    .cta-sub {
+      font-size: 16px;
+      font-weight: 400;
+      color: rgba(255,255,255,0.8);
+      margin-bottom: 48px;
+      line-height: 2.2;
+    }
+
+    .cta-button {
+      display: inline-block;
+      padding: 20px 64px;
+      background: #e8a87c;
+      color: #fff;
+      font-size: 17px;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      transition: all 0.4s ease;
+    }
+
+    .cta-button:hover {
+      background: #f0ba92;
+      transform: translateY(-2px);
+    }
+
+    .cta-note {
+      font-size: 13px;
+      color: rgba(255,255,255,0.6);
+      margin-top: 16px;
+      letter-spacing: 0.08em;
+    }
+
+    /* ========== MID CTA ========== */
+    .mid-cta {
+      padding: 48px 24px;
+      text-align: center;
+      background: #fff;
+    }
+
+    .mid-cta-label {
+      font-size: 14px;
+      color: #888;
+      letter-spacing: 0.12em;
+      margin-bottom: 20px;
+    }
+
+    .mid-cta-btn {
+      display: inline-block;
+      padding: 16px 48px;
+      border: 1.5px solid #5a9aad;
+      color: #5a9aad;
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      transition: all 0.3s ease;
+    }
+
+    .mid-cta-btn:hover {
+      background: #5a9aad;
+      color: #fff;
+    }
+
+    /* ========== SOCIAL PROOF ========== */
+    .proof-section {
+      background: #e8a87c;
+      color: #fff;
+      padding: 80px 24px;
+      text-align: center;
+    }
+
+    .proof-heading {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(24px, 3.5vw, 36px);
+      font-weight: 400;
+      margin-bottom: 20px;
+      letter-spacing: 0.06em;
+    }
+
+    .proof-body {
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 2.2;
+      opacity: 1;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    /* ========== FOOTER ========== */
+    .footer {
+      padding: 48px 24px;
+      text-align: center;
+      background: #142d3a;
+      color: rgba(255,255,255,0.35);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+    }
+
+    .footer-logo {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 18px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 12px;
+      letter-spacing: 0.25em;
+    }
+
+    /* ========== FADE IN ========== */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.9s ease-out, transform 0.9s ease-out;
+    }
+
+    .fade-in.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .fade-in-left {
+      opacity: 0;
+      transform: translateX(-32px);
+      transition: opacity 0.9s ease-out, transform 0.9s ease-out;
+    }
+
+    .fade-in-left.is-visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .fade-in-right {
+      opacity: 0;
+      transform: translateX(32px);
+      transition: opacity 0.9s ease-out, transform 0.9s ease-out;
+    }
+
+    .fade-in-right.is-visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .stagger > * {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+    }
+
+    .stagger.is-visible > *:nth-child(1) { transition-delay: 0s; }
+    .stagger.is-visible > *:nth-child(2) { transition-delay: 0.15s; }
+    .stagger.is-visible > *:nth-child(3) { transition-delay: 0.3s; }
+    .stagger.is-visible > *:nth-child(4) { transition-delay: 0.45s; }
+    .stagger.is-visible > *:nth-child(5) { transition-delay: 0.6s; }
+
+    .stagger.is-visible > * {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 768px) {
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 2px;
+      }
+      .gallery-wide { grid-column: span 2; }
+
+      .story-grid {
+        grid-template-columns: 1fr;
+      }
+      .story-text {
+        padding: 48px 24px;
+      }
+
+      .features-numbered,
+      .examples-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .num-compare { gap: 24px; }
+
+      .steps { gap: 40px; }
+
+      .breath { padding: 80px 24px; }
+
+      .statement { padding: 100px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <p class="hero-logo">Real Journey</p>
+      <h1 class="hero-title">
+        「いつか」を、今年に。<br>
+        マイルで叶える、自由な旅。
+      </h1>
+      <p class="hero-sub">3ヶ月のマイル講座で、あなたの旅が変わります</p>
+    </div>
+    <div class="hero-scroll">SCROLL</div>
+  </section>
+
+  <!-- ===== STATEMENT ===== -->
+  <section class="statement">
+    <p class="statement-en fade-in">Someday, can become this year.</p>
+    <div class="statement-ja fade-in">
+      「いつか、ハワイに行きたい」「いつか、ヨーロッパを旅したい」<br><br>
+      お金が貯まったら。時間ができたら。子供が大きくなったら。<br>
+      気づけば何年も経っていた。<br><br>
+      その「いつか」は、永遠に来ないかもしれません。<br><br>
+      でも、マイルの知識があれば、<br>
+      3ヶ月後には航空券を手にすることができます。
+    </div>
+  </section>
+
+  <!-- ===== GALLERY ===== -->
+  <div class="gallery-grid stagger">
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1542259009477-d625272157b7?w=1200&q=80" alt="サントリーニ島">
+      <div class="g-overlay"><span>Santorini, Greece</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=800&q=80" alt="バリ島">
+      <div class="g-overlay"><span>Bali, Indonesia</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?w=800&q=80" alt="パリ">
+      <div class="g-overlay"><span>Paris, France</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1536599018102-9f803c140fc1?w=1200&q=80" alt="ハワイ">
+      <div class="g-overlay"><span>Hawaii, USA</span></div>
+    </div>
+  </div>
+
+  <!-- ===== PHOTO BREAK ===== -->
+  <div class="photo-full">
+    <img src="https://images.unsplash.com/photo-1464037866556-6812c9d1c72e?w=1920&q=80" alt="空港の風景">
+    <div class="caption">
+      <p class="caption-en fade-in">Knowledge changes everything.</p>
+      <p class="caption-ja fade-in">知識ひとつで、旅は変わる。</p>
+    </div>
+  </div>
+
+  <!-- ===== BIG NUMBER ===== -->
+  <section class="big-number-section">
+    <p class="section-label fade-in">Before &amp; After</p>
+    <h2 class="section-title fade-in">変わったのは、「知識」だけ。</h2>
+
+    <div class="num-compare fade-in">
+      <div class="num-compare-item">
+        <p class="val" style="color:#bbb;">8<small> 年</small></p>
+        <p class="lbl">15万マイル</p>
+      </div>
+      <span class="num-arrow">→</span>
+      <div class="num-compare-item">
+        <p class="val" style="color:#5a9aad;">3<small> ヶ月</small></p>
+        <p class="lbl">16.5万マイル</p>
+      </div>
+    </div>
+
+    <div style="margin-top: 64px;" class="fade-in">
+      <p class="big-num-label">マイル獲得スピード</p>
+      <p class="big-num">32<small>倍速</small></p>
+    </div>
+  </section>
+
+  <!-- ===== MID CTA ===== -->
+  <div class="mid-cta">
+    <p class="mid-cta-label">まずは気軽にご相談ください</p>
+    <a href="#cta" class="mid-cta-btn">無料個別相談を予約する</a>
+  </div>
+
+  <!-- ===== STORY ===== -->
+  <section class="story-section">
+    <div class="story-grid">
+      <div class="story-image fade-in-left">
+        <!-- ※講師の旅行写真に差替 -->
+        <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800&q=80" alt="旅行の風景">
+      </div>
+      <div class="story-text fade-in-right">
+        <p class="story-label">Our Story</p>
+        <h2 class="story-heading">私たちも、<br>8年間そうでした。</h2>
+        <div class="story-body">
+          <p>元々旅行好きな私たちですが、円安の影響もあり「海外行きたい…でも何もかも高い」と諦めていました。</p>
+          <p>JALカードでコツコツ貯めても、8年で15万マイル。「マイルで旅行なんて、無理なんじゃないか」——そう諦めかけていました。</p>
+          <p>でも、正しい知識を学んでからすべてが変わりました。たった3ヶ月で16.5万マイルを獲得。自分に合ったクレカを使う。ポイントをマイルに交換する。アライアンスを理解する。それだけで、「いつか」が「今年」に変わりました。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DREAM CAME TRUE ===== -->
+  <div class="photo-full">
+    <!-- ※シンガポール両親との旅行写真に差替 -->
+    <img src="https://images.unsplash.com/photo-1565967511849-76a60a516170?w=1920&q=80" alt="シンガポール夜景">
+    <div class="caption">
+      <p class="caption-en fade-in">A dream came true.</p>
+      <p class="caption-ja fade-in">そして、夢が叶いました。</p>
+    </div>
+  </div>
+
+  <section class="breath">
+    <h2 class="breath-heading fade-in">
+      両親をシンガポールへ<br>
+      連れて行くことができました。
+    </h2>
+    <p class="breath-body fade-in">
+      「いつか親孝行したい」——そう思っていたことが、マイルで実現しました。<br><br>
+      だから、あなたにも伝えたい。<br>
+      「いつか」は、今年にできる。<br><br>
+      私が8年かけて気づいたことを、<br>
+      あなたには3ヶ月で手に入れてほしい。<br>
+      そんな思いで、この講座を作りました。
+    </p>
+  </section>
+
+  <!-- ===== FEATURES ===== -->
+  <section class="dark-section">
+    <p class="section-label fade-in">Program</p>
+    <h2 class="section-title fade-in">3ヶ月で旅が変わる理由</h2>
+
+    <div class="features-numbered stagger">
+      <div class="feat-item">
+        <p class="feat-no">No.</p>
+        <p class="feat-num">01</p>
+        <div class="feat-icon">
+          <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M21 21v-2a4 4 0 0 0-3-3.87"/></svg>
+        </div>
+        <p class="feat-sub">あなただけのプランを</p>
+        <p class="feat-title">完全個別サポート</p>
+        <p class="feat-desc">あなたの生活スタイルに合わせたマイル貯蓄プランを一緒に設計。LINEでいつでも質問OK。</p>
+      </div>
+      <div class="feat-item">
+        <p class="feat-no">No.</p>
+        <p class="feat-num">02</p>
+        <div class="feat-icon">
+          <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="9" y1="7" x2="17" y2="7"/><line x1="9" y1="11" x2="15" y2="11"/></svg>
+        </div>
+        <p class="feat-sub">基礎から実践まで</p>
+        <p class="feat-title">全6回のセッション</p>
+        <p class="feat-desc">マイルの基礎から、カード選び、アライアンスの活用法まで。初心者でも3ヶ月で完全習得。</p>
+      </div>
+      <div class="feat-item">
+        <p class="feat-no">No.</p>
+        <p class="feat-num">03</p>
+        <div class="feat-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="7.5 4.21 12 6.81 16.5 4.21"/><polyline points="7.5 19.79 7.5 14.6 3 12"/><polyline points="21 12 16.5 14.6 16.5 19.79"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+        </div>
+        <p class="feat-sub">知識だけで終わらない</p>
+        <p class="feat-title">予約まで伴走</p>
+        <p class="feat-desc">実際のフライト予約まで一緒にサポート。講座中に旅の計画が完成します。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TARGET ===== -->
+  <section class="target-section">
+    <p class="section-label fade-in">For You</p>
+    <h2 class="section-title fade-in">こんな方へ</h2>
+    <ul class="target-list stagger">
+      <li><span class="t-dot"></span>「いつか海外に行きたい」と思い続けている方</li>
+      <li><span class="t-dot"></span>マイル初心者で、何から始めればいいかわからない方</li>
+      <li><span class="t-dot"></span>マイルを貯めているけど、全然貯まらない方</li>
+      <li><span class="t-dot"></span>円安でも旅行を諦めたくない方</li>
+      <li><span class="t-dot"></span>子供に世界を見せてあげたい方</li>
+    </ul>
+  </section>
+
+  <!-- ===== TRAVEL EXAMPLES ===== -->
+  <section class="dark-section">
+    <p class="section-label fade-in">Examples</p>
+    <h2 class="section-title fade-in">マイルで叶う旅の例</h2>
+    <div class="examples-grid stagger">
+      <div class="ex-card">
+        <p class="ex-route">東京 → 那覇</p>
+        <p class="ex-before">往復 約60,000円</p>
+        <p class="ex-after">0<small>円</small></p>
+        <p class="ex-note">※マイル特典航空券利用</p>
+      </div>
+      <div class="ex-card">
+        <p class="ex-route">岡山 → マニラ<br><small style="color:rgba(255,255,255,0.4);">ビジネスクラス</small></p>
+        <p class="ex-before">片道 約200,000円</p>
+        <p class="ex-after">12,000<small>円</small></p>
+        <p class="ex-note">※諸税のみ</p>
+      </div>
+      <div class="ex-card">
+        <p class="ex-route">岡山 → ソウル</p>
+        <p class="ex-before">片道 約50,000円</p>
+        <p class="ex-after">1,200<small>円</small></p>
+        <p class="ex-note">※諸税のみ</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRICE SECTION ===== -->
+  <section class="price-section">
+    <p class="section-label fade-in">Monitor Price</p>
+    <h2 class="section-title fade-in">破格の理由</h2>
+
+    <p class="price-anchor fade-in">このマイル講座、実は相場 <s>30〜50万円以上</s> のもの。</p>
+    <p class="price-highlight fade-in">今だけ、破格のモニター価格で。</p>
+
+    <div class="price-reasons stagger">
+      <div class="price-reason">
+        <p class="price-reason-no">No. 01</p>
+        <p class="price-reason-title">モニター期間だから</p>
+        <p class="price-reason-desc">参加者様の声を聞きながら、一緒に講座を育てていきたい。そんな思いで、モニター価格でご案内しています。</p>
+      </div>
+      <div class="price-reason">
+        <p class="price-reason-no">No. 02</p>
+        <p class="price-reason-title">完全個別サポートができるのは今だけ</p>
+        <p class="price-reason-desc">個別での対応ができるのもあと数ヶ月。今後はグループレッスンに移行していく予定です。</p>
+      </div>
+      <div class="price-reason">
+        <p class="price-reason-no">No. 03</p>
+        <p class="price-reason-title">3ヶ月後には正規価格へ</p>
+        <p class="price-reason-desc">モニター価格は段階的に値上げし、最終的には正規価格へ移行します。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SOCIAL PROOF ===== -->
+  <section class="proof-section">
+    <p class="proof-heading fade-in">募集開始3時間で定員達成</p>
+    <p class="proof-body fade-in">
+      前回募集は即日満員御礼。<br>
+      モニター価格でのご案内もあとわずかです。<br>
+      このチャンスをお見逃しなく。
+    </p>
+  </section>
+
+  <!-- ===== COURSE DETAIL ===== -->
+  <section class="course-section">
+    <p class="section-label fade-in">Details</p>
+    <h2 class="section-title fade-in">講座概要</h2>
+    <table class="course-table fade-in">
+      <tr><th>講座名</th><td>3ヶ月伴走型マイル講座モニター</td></tr>
+      <tr><th>対象</th><td>マイル初心者の方<br><small style="color:#999;">「マイルって何？」からサポートします</small></td></tr>
+      <tr><th>期間</th><td>3ヶ月間（全6回セッション）</td></tr>
+      <tr><th>形式</th><td>完全個別対応 ＋ LINEサポート無制限</td></tr>
+      <tr><th>料金</th><td>モニター特別価格<br><small style="color:#999;">※個別相談にてご案内します</small></td></tr>
+      <tr><th>定員</th><td>8名様限定</td></tr>
+    </table>
+  </section>
+
+  <!-- ===== STEPS ===== -->
+  <section style="padding: 64px 24px; background: #f6fafb;">
+    <p class="section-label fade-in">How to Apply</p>
+    <h2 class="section-title fade-in">お申し込みの流れ</h2>
+    <div class="steps stagger">
+      <div class="step-item">
+        <p class="step-num">01</p>
+        <div class="step-img-wrap">
+          <div class="mockup-lp">
+            <p class="mockup-lp-title">REAL JOURNEY</p>
+            <p class="mockup-lp-heading">「いつか」を「今年」に。<br>マイルで叶える、自由な旅。</p>
+            <p style="font-size:9px; opacity:0.7;">3ヶ月伴走型マイル講座モニター</p>
+            <div class="mockup-lp-btn">個別相談の日時を選択する</div>
+          </div>
+        </div>
+        <p class="step-title">日時を選択</p>
+        <p class="step-desc">【個別相談の日時選択をする】<br>こちらをタップ</p>
+      </div>
+      <div class="step-item">
+        <p class="step-num">02</p>
+        <div class="step-img-wrap">
+          <div class="mockup-schedule">
+            <p class="mockup-schedule-header">個別相談</p>
+            <p class="mockup-schedule-sub">スケジュールを選択してください</p>
+            <div class="mockup-slot">
+              <span class="mockup-slot-dot"></span>
+              2026年02月10日（火）<br>11:00 〜 12:00
+            </div>
+            <div class="mockup-slot selected">
+              <span class="mockup-slot-dot"></span>
+              2026年02月10日（火）<br>18:00 〜 19:00
+            </div>
+            <div class="mockup-slot">
+              <span class="mockup-slot-dot"></span>
+              2026年02月11日（水）<br>16:00 〜 17:00
+            </div>
+            <div class="mockup-slot">
+              <span class="mockup-slot-dot"></span>
+              2026年02月11日（水）<br>16:30 〜 17:30
+            </div>
+          </div>
+        </div>
+        <p class="step-title">日程を予約</p>
+        <p class="step-desc">ご希望の日時を<br>お選びください。</p>
+      </div>
+      <div class="step-item">
+        <p class="step-num">03</p>
+        <div class="step-img-wrap">
+          <div class="mockup-form">
+            <p class="mockup-form-header">予約内容の確認</p>
+            <div style="padding:8px 10px; background:#f6fafb; border-radius:6px; font-size:9px; color:#555; border:1px solid #eee;">
+              <p style="font-weight:700; margin-bottom:2px;">個別相談</p>
+              <p>2026年02月10日（火）<br>11:00 〜 12:00</p>
+            </div>
+            <div class="mockup-form-field">
+              <p class="mockup-form-label">お名前 <span>*</span></p>
+              <div class="mockup-form-input"></div>
+            </div>
+            <div class="mockup-form-field">
+              <p class="mockup-form-label">フリガナ <span>*</span></p>
+              <div class="mockup-form-input"></div>
+            </div>
+            <div class="mockup-form-field">
+              <p class="mockup-form-label">メールアドレス <span>*</span></p>
+              <div class="mockup-form-input"></div>
+            </div>
+          </div>
+        </div>
+        <p class="step-title">情報を入力</p>
+        <p class="step-desc">必要事項を<br>ご入力ください。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section id="cta" class="cta-section">
+    <p class="section-label fade-in" style="color: rgba(255,255,255,0.3);">Contact</p>
+    <h2 class="cta-heading fade-in">まずは無料個別相談から。</h2>
+    <p class="cta-sub fade-in">
+      今のあなたに必要かどうか、お話ししましょう。<br>
+      無理に講座を勧めることは一切ありません。ご安心ください。
+    </p>
+    <a href="#" class="cta-button fade-in">LINE で無料相談を予約する</a>
+    <p class="cta-note">※ 公式LINEに移動します</p>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <p class="footer-logo">Real Journey</p>
+    <p>&copy; 2025 Real Journey. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // パララックス
+    const heroBg = document.querySelector('.hero-bg');
+    const photoFulls = document.querySelectorAll('.photo-full');
+    let ticking = false;
+
+    function updateParallax() {
+      const sy = window.scrollY;
+      const hh = document.querySelector('.hero').offsetHeight;
+      if (sy <= hh) {
+        heroBg.style.transform = `translateY(${sy * 0.3}px)`;
+      }
+      photoFulls.forEach(sec => {
+        const img = sec.querySelector('img');
+        if (!img) return;
+        const r = sec.getBoundingClientRect();
+        const wh = window.innerHeight;
+        if (r.bottom > 0 && r.top < wh) {
+          const p = (wh - r.top) / (wh + r.height);
+          img.style.transform = `translateY(${(p - 0.5) * -60}px)`;
+        }
+      });
+      ticking = false;
+    }
+
+    // フェードイン
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('is-visible'); });
+    }, { threshold: 0.12, rootMargin: '0px 0px -32px 0px' });
+
+    document.querySelectorAll('.fade-in,.fade-in-left,.fade-in-right,.stagger').forEach(el => obs.observe(el));
+
+    window.addEventListener('scroll', () => {
+      if (!ticking) { requestAnimationFrame(updateParallax); ticking = true; }
+    });
+  </script>
+
+</body>
+</html>
